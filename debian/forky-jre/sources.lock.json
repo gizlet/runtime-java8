@@ -1,0 +1,159 @@
+{
+ "binary_to_source": {
+  "fonts-dejavu-core": "fonts-dejavu=2.37-9",
+  "fonts-dejavu-mono": "fonts-dejavu=2.37-9",
+  "libfontconfig1": "fontconfig=2.17.1-5",
+  "libxext6": "libxext=2:1.3.4-1",
+  "libxi6": "libxi=2:1.8.4-1",
+  "libxrender1": "libxrender=1:0.9.13-1",
+  "libxtst6": "libxtst=2:1.2.6-1"
+ },
+ "snapshot": "20261208T000000Z",
+ "sources": [
+  {
+   "files": [
+    {
+     "filename": "fontconfig_2.17.1-5.debian.tar.xz",
+     "path": "pool/main/f/fontconfig/fontconfig_2.17.1-5.debian.tar.xz",
+     "sha256": "7af5d559173a130b1e296c4f27fc7131e125854aa3fc4da655a2415189c51550",
+     "size": 59296
+    },
+    {
+     "filename": "fontconfig_2.17.1-5.dsc",
+     "path": "pool/main/f/fontconfig/fontconfig_2.17.1-5.dsc",
+     "sha256": "a450cf5d81cacdcc9172386c0906489c22017ecfc53c918548ae7e5ebce7d799",
+     "size": 2680
+    },
+    {
+     "filename": "fontconfig_2.17.1.orig.tar.gz",
+     "path": "pool/main/f/fontconfig/fontconfig_2.17.1.orig.tar.gz",
+     "sha256": "f07504cef87f171ee1748352e2df9b9f125352f620fa0d03a9284306ea2c40a4",
+     "size": 622045
+    }
+   ],
+   "name": "fontconfig",
+   "version": "2.17.1-5"
+  },
+  {
+   "files": [
+    {
+     "filename": "fonts-dejavu_2.37-9.debian.tar.xz",
+     "path": "pool/main/f/fonts-dejavu/fonts-dejavu_2.37-9.debian.tar.xz",
+     "sha256": "fb7874eec7de4c26491f91c8408c549108156d0bc8ed6b56e9428ced965d8a13",
+     "size": 13340
+    },
+    {
+     "filename": "fonts-dejavu_2.37-9.dsc",
+     "path": "pool/main/f/fonts-dejavu/fonts-dejavu_2.37-9.dsc",
+     "sha256": "889ab22c66e9b75da6508e6fb68d58dc57d37fcbdd75000e23968eaee502c481",
+     "size": 2531
+    },
+    {
+     "filename": "fonts-dejavu_2.37.orig.tar.bz2",
+     "path": "pool/main/f/fonts-dejavu/fonts-dejavu_2.37.orig.tar.bz2",
+     "sha256": "4b21c5203f792343d5e90ab1cb0cf07e99887218abe3d83cd9a98cea9085e799",
+     "size": 12050109
+    }
+   ],
+   "name": "fonts-dejavu",
+   "version": "2.37-9"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxext_1.3.4-1.diff.gz",
+     "path": "pool/main/libx/libxext/libxext_1.3.4-1.diff.gz",
+     "sha256": "b975870d6a7b791ffbe2d57efdf6e20c250c5e76d12e45b04c8655f593bb8337",
+     "size": 12509
+    },
+    {
+     "filename": "libxext_1.3.4-1.dsc",
+     "path": "pool/main/libx/libxext/libxext_1.3.4-1.dsc",
+     "sha256": "25024f57d955739c6b858822bf93ec3c71400b56fc0d666826f440e3661fd7c0",
+     "size": 2118
+    },
+    {
+     "filename": "libxext_1.3.4.orig.tar.gz",
+     "path": "pool/main/libx/libxext/libxext_1.3.4.orig.tar.gz",
+     "sha256": "8ef0789f282826661ff40a8eef22430378516ac580167da35cc948be9041aac1",
+     "size": 494434
+    }
+   ],
+   "name": "libxext",
+   "version": "2:1.3.4-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxi_1.8.4-1.debian.tar.xz",
+     "path": "pool/main/libx/libxi/libxi_1.8.4-1.debian.tar.xz",
+     "sha256": "9720c170c270c313be1c4422cc2ac8a1eb5872dbf943603a7f012a64f2bf1bff",
+     "size": 23348
+    },
+    {
+     "filename": "libxi_1.8.4-1.dsc",
+     "path": "pool/main/libx/libxi/libxi_1.8.4-1.dsc",
+     "sha256": "82025749283a2231866439499d86655c82f8154ae26d8b20ce1c18fe034f596f",
+     "size": 2068
+    },
+    {
+     "filename": "libxi_1.8.4.orig.tar.xz",
+     "path": "pool/main/libx/libxi/libxi_1.8.4.orig.tar.xz",
+     "sha256": "ddd6057b89a91903bc2f884d55c8467440906945e482c36547260dff28661afc",
+     "size": 422212
+    }
+   ],
+   "name": "libxi",
+   "version": "2:1.8.4-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxrender_0.9.13-1.diff.gz",
+     "path": "pool/main/libx/libxrender/libxrender_0.9.13-1.diff.gz",
+     "sha256": "8272e0d966bb7c7c9d8d0a0dd70e9258bded5833ea675b2783d5c698d9b4eb8d",
+     "size": 26505
+    },
+    {
+     "filename": "libxrender_0.9.13-1.dsc",
+     "path": "pool/main/libx/libxrender/libxrender_0.9.13-1.dsc",
+     "sha256": "d1e0fa2d03ac3402e449e73bdee3a75be391634ab3cb0e5a44dd69701b8fdf0a",
+     "size": 2002
+    },
+    {
+     "filename": "libxrender_0.9.13.orig.tar.gz",
+     "path": "pool/main/libx/libxrender/libxrender_0.9.13.orig.tar.gz",
+     "sha256": "bf264b683d1e49ff9a6bc03af13baa430a556d943731a2b1ac2439dae4fea205",
+     "size": 460608
+    }
+   ],
+   "name": "libxrender",
+   "version": "1:0.9.13-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxtst_1.2.6-1.diff.gz",
+     "path": "pool/main/libx/libxtst/libxtst_1.2.6-1.diff.gz",
+     "sha256": "e9e503da30bb53c5f533e697a6bbfed2d0e9f2226f503e37e21ffdb5de099f99",
+     "size": 21594
+    },
+    {
+     "filename": "libxtst_1.2.6-1.dsc",
+     "path": "pool/main/libx/libxtst/libxtst_1.2.6-1.dsc",
+     "sha256": "b64d8bf301c32091c8a34ef2d8c6c42b133948d892efa66567d66003ca6da807",
+     "size": 2089
+    },
+    {
+     "filename": "libxtst_1.2.6.orig.tar.gz",
+     "path": "pool/main/libx/libxtst/libxtst_1.2.6.orig.tar.gz",
+     "sha256": "f30f2d4f8370077de9f35220a539bf34c042ca02a55669a4d8f345c661ce7839",
+     "size": 456527
+    }
+   ],
+   "name": "libxtst",
+   "version": "2:1.2.6-1"
+  }
+ ],
+ "suite": "forky"
+}

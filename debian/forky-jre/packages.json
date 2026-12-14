@@ -1,0 +1,18 @@
+{
+ "snapshot": "20261208T000000Z",
+ "suite": "forky",
+ "architecture": "arm64",
+ "required": false,
+ "packages": [],
+ "standalone": [
+  "fonts-dejavu-core",
+  "fonts-dejavu-mono",
+  "libfontconfig1",
+  "libxext6",
+  "libxi6",
+  "libxrender1",
+  "libxtst6"
+ ],
+ "prefer": {},
+ "exclude": []
+}
