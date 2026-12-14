@@ -20,15 +20,48 @@ for exe in "$root/bin/java" "$root/bin/jjs" "$root/bin/keytool"; do
     test -x "$exe"
     readelf -lW "$exe" | grep -Fq 'interpreter: /lib/ld-linux-aarch64.so.1'
 done
-for obj in "$root"/bin/* "$lib"/*.so* "$lib"/aarch64/*.so "$lib"/aarch64/{server,jli}/*.so; do
-    test -f "$obj"
-    [[ ! -L "$obj" ]] || continue
-    result=$("$loader" --inhibit-cache --library-path "$libs" --list "$obj")
-    if grep -q 'not found' <<<"$result" || grep ' => /' <<<"$result" |grep -Fv " => $work/"; then
-        echo "Unexpected dependency for $obj" >&2
-        exit 1
+# Check relocations, not just DT_NEEDED. A missing function may not affect -version.
+audit() {
+    local file=$1 preload=${2:-} result
+    result=$(env -i LD_TRACE_LOADED_OBJECTS=1 LD_BIND_NOW=1 LD_WARN=1 LD_PRELOAD="$preload" \
+        "$loader" --inhibit-cache --library-path "$libs" "$file" 2>&1) || {
+        echo "$result" >&2
+        return 1
+    }
+    if grep -E 'undefined symbol:|not found|cannot be preloaded' <<<"$result" >&2 ||
+        grep ' => /' <<<"$result" |grep -Fv " => $work/" >&2; then
+        echo "Unresolved relocation or host library in $file" >&2
+        return 1
     fi
-done
+}
+echo 'extern void missing_probe(void); void test(void) { missing_probe(); }' |
+    gcc -x c -fPIC -shared -o "$work/missing.so" -
+if audit "$work/missing.so" >"$work/negative" 2>&1; then
+    echo "Unresolved symbol was accepted" >&2
+    exit 1
+fi
+grep -Fq 'undefined symbol: missing_probe' "$work/negative"
+
+native="$lib/aarch64"
+jvm="$native/server/libjvm.so:$native/libjava.so"
+checked=0
+find "$root" -type f -print0 >"$work/files"
+while IFS= read -r -d '' obj; do
+    readelf -h "$obj" >/dev/null 2>&1 || continue
+    readelf -h "$obj" |grep -q 'Machine:.*AArch64'
+    case "${obj#"$root"/}" in
+        lib/aarch64/libfontmanager.so)
+            audit "$obj" "$jvm:$native/libawt_headless.so"
+            audit "$obj" "$jvm:$native/libawt_xawt.so"
+            ;;
+        lib/aarch64/server/*|lib/aarch64/jli/*|lib/aarch64/libjava.so) audit "$obj" ;;
+        lib/aarch64/*.so) audit "$obj" "$jvm" ;;
+        *) audit "$obj" ;;
+    esac
+    checked=$((checked+1))
+done < "$work/files"
+test "$checked" -gt 20
+echo "Verified relocations for $checked ELF files"
 # Use a forky guest with the same interpreter as the fixture. PM bind-mounts
 # this interpreter at /lib/ld-linux-aarch64.so.1 for the native Java 8 launcher.
 cmp "$loader" /lib/ld-linux-aarch64.so.1

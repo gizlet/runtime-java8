@@ -35,7 +35,7 @@ exec "$JAVA_HOME/bin/java" -jar app.jar
 
 - `runtime/temurin.json` pins the binary and corresponding source archives of the same release. The Bazel module fetches the JRE and the source collector verifies the source archive.
 - `runtime/package_java.sh` stages the JRE, DejaVu fonts and the required X11 and fontconfig support libraries from the Debian forky snapshot. It retains the Java JPEG JNI codec and links font rendering to Runtime 1 FreeType.
-- `runtime/smoke_java.sh` checks native library resolution against the Runtime 1 fixture. Under UID 20001 with no new privileges, `runtime/smoke.js` uses the built-in Java 8 scripting host to verify the legacy class loader, AWT rendering, JPEG readback and a child JVM.
+- `runtime/smoke_java.sh` checks every ELF for unresolved relocations and library paths against the Runtime 1 fixture. Under UID 20001 with no new privileges, `runtime/smoke.js` uses the built-in Java 8 scripting host to verify the legacy class loader, AWT rendering, JPEG readback and a child JVM.
 - Run `scripts/dev.sh test`, `scripts/dev.sh package`, `scripts/dev.sh smoke` and `scripts/dev.sh sources` in that order, or run `scripts/ci.sh` with Python 3.11+, Bazelisk and the Gizlet Linux namespace or Apple Silicon libkrun build environment.
 
 Packaging code is MIT licensed, derived from gizlet/runtime-java. Upstream notices,
