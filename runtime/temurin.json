@@ -1,0 +1,11 @@
+{
+  "tag": "jdk8u514-b01",
+  "binary": {
+    "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_aarch64_linux_hotspot_8u514b01.tar.gz",
+    "sha256": "5669548cd06075421e2c1f8c9e9430f4f5c25179f1a72ed3bb25358f8070ad74"
+  },
+  "source": {
+    "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk-sources_8u514b01.tar.gz",
+    "sha256": "3c355244f5a06e0eca8fe0d1b63ba200d1491845b907950403b82df9fb27fb58"
+  }
+}

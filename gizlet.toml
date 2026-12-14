@@ -1,0 +1,29 @@
+id = "io.gizlet.runtime-java8"
+name = "OpenJDK 8 Runtime"
+version = "8.0.514.1"
+kind = "runtime"
+description = "OpenJDK 8 for ARM64 PortMaster applications that rely on the Java 8 class loader. Requires Gizlet OS 0.11.9 or later. Java 21 remains a separate runtime."
+color = "#B74D26"
+license = "GPL-2.0-only WITH Classpath-exception-2.0"
+runtime = 1
+
+[names]
+zh-CN = "OpenJDK 8 运行时"
+zh-TW = "OpenJDK 8 執行環境"
+
+[descriptions]
+zh-CN = "供依赖 Java 8 类加载器的旧版移植应用使用，与 Java 21 分开安装。需要质子 OS 0.11.9 或更高版本。"
+zh-TW = "供依賴 Java 8 類別載入器的舊版移植應用使用，與 Java 21 分開安裝。需要質子 OS 0.11.9 或更新版本。"
+
+[links]
+website = "https://github.com/gizlet/runtime-java8"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+rootfs = "runtime.sqfs"
+mount_names = [
+    "jre8.squashfs",
+    "zulu8.squashfs",
+    "zulu8.86.0.25-ca-jdk8.0.452-linux.squashfs",
+]
