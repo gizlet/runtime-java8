@@ -1,35 +1,56 @@
 # gizlet/runtime-java8
 
-A mount-only ARM64 Java 8 JRE for legacy PortMaster applications on Gizlet OS.
-It uses Eclipse Temurin OpenJDK **8u514-b01** with HotSpot. It can be installed
-alongside [runtime-java](https://github.com/gizlet/runtime-java), whose default
-launcher stays on Java 21. Apps that need only one version should declare only
-that runtime. No games or user profiles are part of this repository.
+A support-only ARM64 Java 8 JRE for legacy PortMaster applications on Gizlet OS.
+It uses Eclipse Temurin OpenJDK **8u514-b01** with HotSpot. It has no `entry`, so
+apps declare it in `runtimes` and never as `runner`. It can be installed
+alongside [runtime-java](https://github.com/gizlet/runtime-java), which ships
+Java 21. Apps that need only one version should declare only that runtime. No
+games or user profiles are part of this repository. Requires Gizlet OS 0.11.9 or
+later.
 
 ## Using it
 
-Declare the dependency in the package section of a Schema 3 app.
+Declare the dependency in the package section of a Schema 3 app, usually a port
+with its own native launcher (see the
+[porting guide](https://github.com/gizlet/skill/blob/main/skills/gizlet-dev/references/porting.md)).
 
 ```toml
-runner = "github.com/gizlet/runtime-pm"
 runtimes = ["github.com/gizlet/runtime-java8"]
 ```
 
-The mount is a JRE, with main tools under `bin`. The aliases are
-`jre8.squashfs`, `zulu8.squashfs` and the historical
+Gizlet OS mounts the runtime read-only and lists its `id`, `mount_names` and
+mount `path` in `GIZLET_RUNTIMES_JSON`. The mount is a JRE, with main tools under
+`bin`. It does not include a Java compiler. The mount names are
+`jre8.squashfs`, `zulu8.squashfs` and
 `zulu8.86.0.25-ca-jdk8.0.452-linux.squashfs`. The last name preserves a port
-convention. This package does not include a Java compiler.
+convention.
 
-Use Gizlet OS 0.11.9 or later and PM 0.1.3 or later for native UTF-8 paths.
-PM mounts the Runtime 1 interpreter at `/lib/ld-linux-aarch64.so.1`. Launch Java
-directly so JLI can locate its own installation via the executable path.
+Existing packages that use the frozen
+[runtime-pm](https://github.com/gizlet/runtime-pm) runner see the runtime as
+`/run/pm/runtimes/<mount_name>`. New ports must not depend on runtime-pm.
+
+The `bin` tools use `/lib/ld-linux-aarch64.so.1` as their interpreter, and it
+must be the Runtime 1 loader. runtime-pm bind-mounts it there; any other
+launcher has to provide the same. Put
+`$GIZLET_RUNTIME_1/lib` first on `LD_LIBRARY_PATH` and run `bin/java` directly,
+so JLI finds its installation from the executable path.
 
 ```sh
-export JAVA_HOME=/run/pm/runtimes/jre8.squashfs
+# JAVA_HOME is the runtime's "path" in $GIZLET_RUNTIMES_JSON
+# (/run/pm/runtimes/jre8.squashfs in a runtime-pm package).
 export PATH="$JAVA_HOME/bin:$PATH"
 export LD_LIBRARY_PATH="$GIZLET_RUNTIME_1/lib:$JAVA_HOME/lib/aarch64:$JAVA_HOME/lib/aarch64/server:$JAVA_HOME/lib:$LD_LIBRARY_PATH"
 exec "$JAVA_HOME/bin/java" -jar app.jar
 ```
+
+## What `runtime.sqfs` contains
+
+- The Temurin JRE (`bin`, `lib`, `rt.jar`, `cacerts`), without man pages. The JRE's `LICENSE`, `NOTICE`, `ASSEMBLY_EXCEPTION` and `THIRD_PARTY_README` are at the root.
+- DejaVu fonts under `share/fonts` and `conf/fonts/fonts.conf`. Each `bin` tool loads `lib/libgizlet_java_env.so`, which sets `FONTCONFIG_FILE` to that file unless the caller already set it.
+- Fontconfig and the X11 extension libraries (`libXext`, `libXi`, `libXrender`, `libXtst`) in `lib`, locked in `debian/forky-jre`. Everything else, FreeType included, comes from Runtime 1.
+- Debian copyright files under `usr/share/doc`.
+
+Invariants for contributors: [AGENTS.md](AGENTS.md).
 
 ## Build, test and sources
 
