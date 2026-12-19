@@ -1,9 +1,17 @@
-# Java 8 runtime
+# runtime-java8
 
-Use the pinned ARM64 JRE and corresponding source from the same Temurin release.
-Update both digests in runtime/temurin.json, verify the matching version in
-the package and smoke scripts, and include the license and source archive in
-releases. Keep this a mount-only Schema 3 PM runtime. Do not add aliases for
-other Java versions, duplicate Runtime 1 libraries or bundle application files.
-Validate changes with scripts/ci.sh. Retain the UID 20001 smoke test and keep
-the Debian forky build snapshot aligned with Gizlet OS.
+`io.gizlet.runtime-java8`: the Eclipse Temurin OpenJDK 8 ARM64 HotSpot JRE (no compiler) as a Schema 3 `kind = "runtime"` package (`runtime = 1`, `rootfs = "runtime.sqfs"`). It is mount-only: `gizlet.toml` sets no `entry` and no `runtimes`, only `mount_names = ["jre8.squashfs", "zulu8.squashfs", "zulu8.86.0.25-ca-jdk8.0.452-linux.squashfs"]`. `scripts/test_packaging.py` asserts that exact list. Do not add aliases for other Java versions, because Java 21 is the separate `runtime-java`.
+
+## How it is consumed
+- Apps declare it in `runtimes = [...]`, never as `runner`. Gizlet OS mounts it and lists its `id`, `mount_names` and mount `path` in `GIZLET_RUNTIMES_JSON`. The legacy `runtime-pm` runner exposes it as `/run/pm/runtimes/<mount_name>`.
+- `bin/*` keep the interpreter `/lib/ld-linux-aarch64.so.1`, which must be the Runtime 1 loader (runtime-pm bind-mounts it), and an RPATH into the JRE. Callers put `$GIZLET_RUNTIME_1/lib` on `LD_LIBRARY_PATH` and exec `bin/java` directly, so JLI finds its home from the executable path. See `README.md`.
+- Every `bin/*` tool has `libgizlet_java_env.so` (`runtime/java_env.c`) added as a dependency. It sets `FONTCONFIG_FILE` to the bundled `conf/fonts/fonts.conf` unless the caller already set it.
+
+## Invariants
+- Temurin pin: `runtime/temurin.json` pins the JRE binary (`OpenJDK8U-jre_aarch64_linux_hotspot_<ver>.tar.gz`) and the matching source (`OpenJDK8U-jdk-sources_<ver>.tar.gz`) by URL and sha256. Both must come from the same `tag` release. When updating, change both digests and the version checks in `runtime/package_java.sh` (`JAVA_VERSION="1.8.0_NNN"`) and `runtime/smoke_java.sh` (`openjdk version "1.8.0_NNN"`), and bump `version` in `gizlet.toml`.
+- Runtime 1 sharing: bundle only the locked standalone Debian packages from `debian/forky-jre`, which are DejaVu fonts, fontconfig and the X11 extension libraries. Never bundle anything Runtime 1 provides (see gizlet/os `runtime/README.md`). `package_java.sh` rejects absolute or escaping symlinks, plus `libc.so*`, `ld-linux*`, `libstdc++*`, `libgcc_s*`, `libz.so*`, `libfreetype.so*`, `libpng*.so*`, `libjpeg.so.*`, EGL/GLES/GL/gbm/drm/gallium, `libasound*`, `libSDL*`, `libX11.so*` and `libxcb.so*`. `libfontmanager.so` links Runtime 1's `libfreetype.so.6`. The unversioned `libjpeg.so` is Java's JNI codec and stays.
+- No games, app files or user profiles in this repo.
+- Non-root: `runtime/smoke_java.sh` audits every ELF for unresolved symbols and host libraries against the Runtime 1 fixture. It then runs `java -version` and the `smoke.js` probe through `jjs` as UID 20001 with `--no-new-privs`. The probe covers the class loader, AWT rendering, JPEG readback and a child JVM. Keep that test.
+- Debian snapshots in `debian/*/packages.json` (forky build, JRE and Runtime 1 fixture) must match gizlet/os `runtime/packages.json`. Regenerate the locks with `python3 -I debian/update_lock.py`.
+- Build: Bazel only (`MODULE.bazel` pins `gizlet_os`, rules use `debian_rootfs` and `krun_action`). Builds work the same on macOS (libkrun) and `ubuntu-24.04-arm` CI, and nothing runs bare `mmdebstrap` on the host. Validate with `./scripts/ci.sh`, which runs `./scripts/dev.sh test|package|smoke|sources`.
+- Compliance: releases ship `io.gizlet.runtime-java8-<version>-NOTICE.md` and `-source.tar` (`scripts/notice.py`, `scripts/sources.py`) alongside the `.gzl`. The JRE's `LICENSE`, `NOTICE`, `ASSEMBLY_EXCEPTION` and `THIRD_PARTY_README` stay at the root of `runtime.sqfs`.
